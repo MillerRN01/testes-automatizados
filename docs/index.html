@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Testes Automatizados</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+    section { background: #fff; padding: 15px; margin: 15px 0; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,.1); }
+    button { background: #6f42c1; color: #fff; border: none; border-radius: 4px; padding: 8px 12px; cursor: pointer; }
+    pre { background: #eee; padding: 10px; overflow: auto; }
+  </style>
+</head>
+<body>
+  <h1>Testes Automatizados - Portfolio</h1>
+  <section>
+    <h2>Demo do TestKit</h2>
+    <button onclick="runDemo()">Executar testes de exemplo</button>
+    <pre id="out"></pre>
+  </section>
+  <script>
+    function runDemo(){
+      const cases = [
+        {name:"soma", fn:()=>{ if (1+2!==3) throw new Error("falhou"); }},
+        {name:"array", fn:()=>{ if ([1,2,3].length!==3) throw new Error("falhou"); }},
+        {name:"async", fn:()=>{ if (typeof fetch!=="function") throw new Error("fetch ausente"); }}
+      ];
+      let passed=0, failed=0, errors=[];
+      for (const c of cases){
+        try { c.fn(); passed++; }
+        catch(e){ failed++; errors.push({name:c.name, error:e.message}); }
+      }
+      document.getElementById("out").textContent = JSON.stringify({passed, failed, errors}, null, 2);
+    }
+  </script>
+</body>
+</html>
