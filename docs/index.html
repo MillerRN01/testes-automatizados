@@ -1,35 +1,53 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="dark">
 <head>
   <meta charset="UTF-8">
-  <title>Testes Automatizados</title>
-  <style>
-    body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
-    section { background: #fff; padding: 15px; margin: 15px 0; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,.1); }
-    button { background: #6f42c1; color: #fff; border: none; border-radius: 4px; padding: 8px 12px; cursor: pointer; }
-    pre { background: #eee; padding: 10px; overflow: auto; }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testes Automatizados - Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
-<body>
-  <h1>Testes Automatizados - Portfolio</h1>
-  <section>
-    <h2>Demo do TestKit</h2>
-    <button onclick="runDemo()">Executar testes de exemplo</button>
-    <pre id="out"></pre>
-  </section>
+<body class="bg-gray-900 text-gray-100 min-h-screen">
+  <nav class="bg-gray-800 border-b border-gray-700 px-6 py-4">
+    <h1 class="text-xl font-bold text-violet-400"><i class="fa-solid fa-flask mr-2"></i>Testes Automatizados</h1>
+  </nav>
+  <main class="p-6 space-y-6">
+    <section class="bg-gray-800 rounded-xl p-5 border border-gray-700">
+      <h2 class="text-lg font-semibold mb-4 text-violet-400">Demo do TestKit</h2>
+      <button onclick="runDemo()" class="bg-violet-600 hover:bg-violet-700 px-4 py-2 rounded font-semibold">Executar testes de exemplo</button>
+      <div id="stats" class="grid grid-cols-2 gap-4 mt-4">
+        <div class="bg-gray-900 rounded p-4"><p class="text-gray-400 text-sm">Passou</p><p id="passed" class="text-2xl font-bold text-green-400">0</p></div>
+        <div class="bg-gray-900 rounded p-4"><p class="text-gray-400 text-sm">Falhou</p><p id="failed" class="text-2xl font-bold text-red-400">0</p></div>
+      </div>
+      <pre id="out" class="bg-gray-900 p-3 rounded text-xs mt-4 overflow-auto max-h-96"></pre>
+    </section>
+    <section class="bg-gray-800 rounded-xl p-5 border border-gray-700">
+      <h2 class="text-lg font-semibold mb-4 text-violet-400">Stack de testes</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
+        <div class="bg-gray-900 rounded p-3">pytest + pytest-asyncio</div>
+        <div class="bg-gray-900 rounded p-3">Playwright (E2E)</div>
+        <div class="bg-gray-900 rounded p-3">Hypothesis (property-based)</div>
+        <div class="bg-gray-900 rounded p-3">Locust (performance)</div>
+        <div class="bg-gray-900 rounded p-3">Allure / pytest-html</div>
+        <div class="bg-gray-900 rounded p-3">Ruff / Black / Mypy</div>
+        <div class="bg-gray-900 rounded p-3">httpx (API tests)</div>
+        <div class="bg-gray-900 rounded p-3">GitHub Actions CI</div>
+      </div>
+    </section>
+  </main>
   <script>
     function runDemo(){
-      const cases = [
-        {name:"soma", fn:()=>{ if (1+2!==3) throw new Error("falhou"); }},
-        {name:"array", fn:()=>{ if ([1,2,3].length!==3) throw new Error("falhou"); }},
-        {name:"async", fn:()=>{ if (typeof fetch!=="function") throw new Error("fetch ausente"); }}
+      const cases=[
+        {name:"soma", fn:()=>{ if(1+2!==3) throw new Error("soma errada"); }},
+        {name:"array length", fn:()=>{ if([1,2,3].length!==3) throw new Error("length errado"); }},
+        {name:"fetch disponivel", fn:()=>{ if(typeof fetch!=="function") throw new Error("fetch ausente"); }},
+        {name:"string includes", fn:()=>{ if(!"portfolio".includes("port")) throw new Error("includes falhou"); }}
       ];
       let passed=0, failed=0, errors=[];
-      for (const c of cases){
-        try { c.fn(); passed++; }
-        catch(e){ failed++; errors.push({name:c.name, error:e.message}); }
-      }
-      document.getElementById("out").textContent = JSON.stringify({passed, failed, errors}, null, 2);
+      for(const c of cases){ try{ c.fn(); passed++; } catch(e){ failed++; errors.push({name:c.name,error:e.message}); } }
+      document.getElementById("passed").textContent=passed;
+      document.getElementById("failed").textContent=failed;
+      document.getElementById("out").textContent=JSON.stringify({passed,failed,errors},null,2);
     }
   </script>
 </body>
