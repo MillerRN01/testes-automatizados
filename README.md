@@ -87,3 +87,7 @@ path: E:\Projetos\5 - Testes Automatizados\README.md
 - API key opcional via header X-API-Key (API_KEY).
 - Validacao de entrada com Pydantic.
 - .gitignore exclui .env, venv, referencias e bancos locais.
+
+## Links
+- Repositorio: https://github.com/MillerRN01/testes-automatizados
+- GitHub Pages: https://millerrn01.github.io/testes-automatizados/
